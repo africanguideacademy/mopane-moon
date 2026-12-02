@@ -78,6 +78,7 @@
   })();
   // ---------- progress submission to Mopane Moon (Google Apps Script -> "Mopane Moon Study App - Student Progress" sheet) ----------
   const PROGRESS_URL = 'https://script.google.com/macros/s/AKfycbzO7OLrGhpaz5nD_buUdONybYLl8Bd_tSxp6JCA_A_en5yaZOSnr_ui29DNgwCRRYJz3g/exec';
+  const GALLERY_URL = 'https://script.google.com/macros/s/AKfycbyJ3sijfiw4uparWC1Di-WnlNS7rl7-HzI6ACw2VhGJPtrzCqvwa4MiM8Wuf1iqcrWgZw/exec';   // AGA photo gallery (Bernard's photos, with his permission)
   const STUDENT_KEY = 'mms-study-student-v1', SESSION_KEY = 'mms-study-session-v1', QUEUE_KEY = 'mms-study-queue-v1', DEVICE_KEY = 'mms-study-device-v1';
   let session = load(SESSION_KEY, { answers: 0, correct: 0, since: Date.now() });
   function deviceId() {
@@ -1704,7 +1705,7 @@
   async function fetchGallery() {
     if (!navigator.onLine) return;
     try {
-      const j = await (await fetch(PROGRESS_URL + '?action=gallery', { cache: 'no-store' })).json();
+      const j = JSON.parse((await (await fetch(GALLERY_URL + '?action=gallery', { cache: 'no-store' })).text()).replace(/"media\//g, '"https://africanguideacademy.github.io/aga-study/media/'));
       if (!j || !j.ok) return;
       const old = load(GAL_KEY, null), sig = x => JSON.stringify(x ? [x.photos, x.hidden, x.banners] : null);
       const changed = sig(j) !== sig(old);

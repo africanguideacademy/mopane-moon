@@ -32,7 +32,7 @@
   // A remembered device gets a fresh session when the old one runs out
   // Banner photo: Mopane Moon chooses it in Student Profiles (Pocket Guide photos → Topic pictures → "My Mopane Moon page banner").
   // Read from the Pocket Guide's public photo list; remembered on this device; the built-in zebra photo otherwise.
-  const PG_GALLERY = 'https://script.google.com/macros/s/AKfycbzO7OLrGhpaz5nD_buUdONybYLl8Bd_tSxp6JCA_A_en5yaZOSnr_ui29DNgwCRRYJz3g/exec?action=gallery';
+  const PG_GALLERY = 'https://script.google.com/macros/s/AKfycbyJ3sijfiw4uparWC1Di-WnlNS7rl7-HzI6ACw2VhGJPtrzCqvwa4MiM8Wuf1iqcrWgZw/exec?action=gallery';
   const bannerUrl = v => !v ? '' : /^media\//.test(v) ? CFG.POCKET_GUIDE + v : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(v) + '&sz=w1600';
   state.banner = keep.get('mymm_banner');
   fetch(PG_GALLERY).then(r => r.json()).then(j => {
